@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDEAPULT — Генератор Идей</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="favicon-16x16.svg">
+    <link rel="shortcut icon" href="favicon.svg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CRT-эффект контейнер -->
+    <div class="crt-container">
+        <!-- Линии развертки -->
+        <div class="scanlines"></div>
+        <!-- Мерцание -->
+        <div class="flicker"></div>
+        
+        <!-- Основной контент -->
+        <div class="terminal">
+            <!-- Загрузочный экран -->
+            <div class="loading-screen" id="loadingScreen">
+                <div class="loading-text" id="loadingText">LOADING IDEAS... INSERT COIN</div>
+                <div class="cursor">_</div>
+            </div>
+            
+            <!-- Главный интерфейс -->
+            <div class="main-interface" id="mainInterface" style="display: none;">
+                <!-- Заголовок -->
+                <header class="header">
+                    <h1 class="title clickable-title" id="titlePrompt">IDEAPULT</h1>
+                    <div class="subtitle">ГЕНЕРАТОР ИДЕЙ v1.0</div>
+                </header>
+                
+                <!-- Основные кнопки -->
+                <div class="button-container">
+                    <button class="main-btn architect-btn" id="architectBtn">
+                        <span class="btn-icon">{ }</span>
+                        <span class="btn-text">АРХИТЕКТОР</span>
+                    </button>
+                    
+                    <button class="main-btn designer-btn" id="designerBtn">
+                        <span class="btn-icon">◈</span>
+                        <span class="btn-text">ПИКСЕЛЬ</span>
+                    </button>
+                    
+                    <button class="main-btn wisdom-btn" id="wisdomBtn">
+                        <span class="btn-icon">⊛</span>
+                        <span class="btn-text">МУДРЕЦ</span>
+                    </button>
+                    
+                    <button class="main-btn movie-btn" id="movieBtn">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">ВИДИК</span>
+                    </button>
+                </div>
+                
+                <!-- Карточка с идеей -->
+                <div class="idea-card" id="ideaCard" style="display: none;">
+                    <div class="idea-content">
+                        <div class="idea-title" id="ideaTitle"></div>
+                        <div class="idea-essence" id="ideaEssence"></div>
+                        <div class="idea-context" id="ideaContext"></div>
+                        <div class="idea-expanded" id="ideaExpanded" style="display: none;"></div>
+                    </div>
+                    
+                    <!-- Кнопки действий -->
+                    <div class="action-buttons">
+                        <button class="action-btn" id="revealBtn">РАСКРЫТЬ</button>
+                        <button class="action-btn" id="moreBtn">ЕЩЁ</button>
+                    </div>
+                </div>
+                
+                <!-- Счетчик операций -->
+                <div class="counter">
+                    DISK OPERATIONS: <span id="operationCount">00</span>
+                </div>
+            </div>
+            
+            <!-- Popup с системным промтом -->
+            <div class="prompt-popup" id="promptPopup" style="display: none;">
+                <div class="popup-content">
+                    <div class="popup-header">СИСТЕМНЫЙ ЗАПРОС:</div>
+                    <div class="popup-text" id="popupText"></div>
+                    <button class="close-btn" id="closePopupBtn">ЗАКРЫТЬ</button>
+                </div>
+            </div>
+            
+            <!-- Панель настроек -->
+            <div class="settings-panel" id="settingsPanel" style="display: none;">
+                <div class="settings-content">
+                    <div class="settings-header">⚙️ НАСТРОЙКИ AI</div>
+                    
+                    <!-- Выбор модели -->
+                    <div class="setting-group">
+                        <label class="setting-label">МОДЕЛЬ AI:</label>
+                        <select class="setting-select" id="modelSelect">
+                            <option value="llama-3.3-70b-versatile">Llama 3.3 70B (рекомендуется)</option>
+                            <option value="llama-3.1-8b-instant">Llama 3.1 8B (быстрая)</option>
+                            <option value="llama-3.1-70b-versatile">Llama 3.1 70B</option>
+                            <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Креативность (Temperature) -->
+                    <div class="setting-group">
+                        <label class="setting-label">КРЕАТИВНОСТЬ: <span id="tempValue">0.8</span></label>
+                        <input type="range" class="setting-slider" id="tempSlider" min="0" max="2" step="0.1" value="0.8">
+                        <div class="slider-labels">
+                            <span>Строгий</span>
+                            <span>Сбаланс</span>
+                            <span>Хаос</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Кастомный промт -->
+                    <div class="setting-group">
+                        <label class="setting-label">КАСТОМНЫЙ ПРОМТ:</label>
+                        <textarea class="setting-textarea" id="customPrompt" placeholder="Оставьте пустым для использования стандартных промтов..."></textarea>
+                    </div>
+                    
+                    <!-- Кнопки -->
+                    <div class="settings-buttons">
+                        <button class="setting-btn" id="resetSettings">СБРОС</button>
+                        <button class="setting-btn" id="saveSettings">СОХРАНИТЬ</button>
+                        <button class="setting-btn" id="closeSettings">ЗАКРЫТЬ</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Кнопка настроек -->
+            <button class="settings-btn" id="settingsBtn">⚙️</button>
+        </div>
+    </div>
+    
+    <script src="script-groq.js"></script>
+</body>
+</html>

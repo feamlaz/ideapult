@@ -1,0 +1,858 @@
+/* Базовые стили и сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    color: #FFB000;
+    font-family: 'VT323', monospace;
+    overflow-x: hidden; /* Блокируем только горизонтальный скроллинг */
+    min-height: 100vh;
+    position: relative;
+    transition: color 0.5s ease;
+}
+
+/* CSS переменные для цветовых схем */
+:root {
+    --primary-color: #FFB000;
+    --secondary-color: #3BF83B;
+    --accent-color: #4A90E2;
+    --bg-glow: rgba(255, 176, 0, 0.1);
+    --text-shadow: 0 0 20px var(--primary-color);
+    --border-color: var(--primary-color);
+}
+
+/* Цветовая схема для Архитектора */
+body.architect-mode {
+    --primary-color: #4A90E2; /* Синий */
+    --secondary-color: #3BF83B; /* Зеленый */
+    --accent-color: #FFB000; /* Оранжевый */
+    --bg-glow: rgba(74, 144, 226, 0.1);
+    --text-shadow: 0 0 20px #4A90E2;
+    --border-color: #4A90E2;
+}
+
+/* Цветовая схема для Дизайнера */
+body.designer-mode {
+    --primary-color: #9B59B6; /* Фиолетовый */
+    --secondary-color: #FFB000; /* Оранжевый */
+    --accent-color: #3BF83B; /* Зеленый */
+    --bg-glow: rgba(155, 89, 182, 0.1);
+    --text-shadow: 0 0 20px #9B59B6;
+    --border-color: #9B59B6;
+}
+
+/* Цветовая схема для Мудреца */
+body.wisdom-mode {
+    --primary-color: #FFB000; /* Оранжевый */
+    --secondary-color: #4A90E2; /* Синий */
+    --accent-color: #9B59B6; /* Фиолетовый */
+    --bg-glow: rgba(255, 176, 0, 0.1);
+    --text-shadow: 0 0 20px #FFB000;
+    --border-color: #FFB000;
+}
+
+/* Цветовая схема для Фильмов */
+body.movie-mode {
+    --primary-color: #FF4444; /* Красный */
+    --secondary-color: #FFB000; /* Оранжевый */
+    --accent-color: #3BF83B; /* Зеленый */
+    --bg-glow: rgba(255, 68, 68, 0.1);
+    --text-shadow: 0 0 20px #FF4444;
+    --border-color: #FF4444;
+}
+
+/* Ретро-скроллбар для всей страницы */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #3BF83B;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #3BF83B, #FFB000);
+    border-radius: 6px;
+    border: 1px solid #3BF83B;
+    box-shadow: 
+        0 0 10px rgba(59, 248, 59, 0.5),
+        inset 0 0 5px rgba(255, 176, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #FFB000, #3BF83B);
+    box-shadow: 
+        0 0 15px rgba(255, 176, 0, 0.7),
+        inset 0 0 5px rgba(59, 248, 59, 0.5);
+}
+
+/* Для Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #3BF83B rgba(0, 0, 0, 0.3);
+}
+
+/* CRT-контейнер с эффектами */
+.crt-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; /* Минимальная высота, но может растягиваться */
+    background: radial-gradient(ellipse at center, #0a0a0a 0%, #000 100%);
+}
+
+/* Линии развертки CRT */
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh; /* Минимальная высота, но может растягиваться */
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 255, 0, 0.03) 51%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Эффект мерцания */
+.flicker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 176, 0, 0.003); /* Уменьшили интенсивность фона */
+    pointer-events: none;
+    z-index: 2;
+    animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.95; }
+    5% { opacity: 0.97; }
+    10% { opacity: 0.93; }
+    15% { opacity: 0.98; }
+    20% { opacity: 0.92; }
+    25% { opacity: 0.96; }
+    30% { opacity: 0.94; }
+    35% { opacity: 0.95; }
+    40% { opacity: 0.93; }
+    45% { opacity: 0.97; }
+    50% { opacity: 0.98; }
+    55% { opacity: 0.91; }
+    60% { opacity: 0.94; }
+    65% { opacity: 0.96; }
+    70% { opacity: 0.95; }
+    75% { opacity: 0.93; }
+    80% { opacity: 0.97; }
+    85% { opacity: 0.95; }
+    90% { opacity: 0.96; }
+    95% { opacity: 0.94; }
+    100% { opacity: 0.95; }
+}
+
+/* Основной терминал */
+.terminal {
+    position: relative;
+    width: 100%;
+    min-height: 100vh; /* Минимальная высота 100% экрана */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Выравнивание по верху */
+    align-items: center;
+    z-index: 3;
+    text-shadow: 0 0 10px currentColor;
+    padding: 20px 0;
+    box-sizing: border-box;
+    /* Убираем overflow-y: auto чтобы страница могла скроллиться */
+}
+
+/* Загрузочный экран */
+.loading-screen {
+    text-align: center;
+    animation: pulse 2s infinite;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.loading-text {
+    font-size: 24px;
+    color: #3BF83B;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.cursor {
+    display: inline-block;
+    font-size: 24px;
+    color: #3BF83B;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Главный интерфейс */
+.main-interface {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+}
+
+/* Заголовок */
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 36px;
+    color: #FFB000;
+    text-shadow: 
+        0 0 20px #FFB000,
+        2px 2px 0 #FF6B00;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+}
+
+.clickable-title {
+    cursor: pointer;
+    user-select: none;
+}
+
+.clickable-title:hover {
+    color: #3BF83B;
+    text-shadow: 
+        0 0 30px #3BF83B,
+        2px 2px 0 #2BF82B;
+    transform: scale(1.05);
+}
+
+.clickable-title:active {
+    transform: scale(0.98);
+}
+
+.subtitle {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    color: var(--secondary-color);
+    letter-spacing: 2px;
+    opacity: 0.8;
+    text-shadow: 0 0 10px var(--secondary-color);
+}
+
+/* Контейнер кнопок */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+/* Основные кнопки */
+.main-btn {
+    background: linear-gradient(135deg, #1a1a2e, #0f0f1e);
+    border: 2px solid #FFB000;
+    color: #FFB000;
+    padding: 20px 30px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    min-width: 150px;
+}
+
+.main-btn:hover {
+    box-shadow: 
+        0 5px 30px rgba(255, 176, 0, 0.3),
+        inset 0 0 30px rgba(255, 176, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.architect-btn {
+    border-color: #4A90E2;
+    background: linear-gradient(135deg, #1a2e4a, #0f1e2e);
+}
+
+.architect-btn:hover {
+    box-shadow: 
+        0 5px 30px rgba(74, 144, 226, 0.5),
+        inset 0 0 30px rgba(74, 144, 226, 0.2);
+}
+
+.designer-btn {
+    border-color: #9B59B6;
+    background: linear-gradient(135deg, #2e1a3a, #1a0f20);
+}
+
+.designer-btn:hover {
+    box-shadow: 
+        0 5px 30px rgba(155, 89, 182, 0.5),
+        inset 0 0 30px rgba(155, 89, 182, 0.2);
+}
+
+.wisdom-btn {
+    border-color: #FFB000;
+    background: linear-gradient(135deg, #2a1810, #1a0f08);
+}
+
+.wisdom-btn:hover {
+    box-shadow: 
+        0 5px 30px rgba(255, 176, 0, 0.5),
+        inset 0 0 30px rgba(255, 176, 0, 0.2);
+}
+
+.movie-btn {
+    border-color: #FF4444;
+    background: linear-gradient(135deg, #2a1010, #1f0808);
+}
+
+.movie-btn:hover {
+    box-shadow: 
+        0 5px 30px rgba(255, 68, 68, 0.5),
+        inset 0 0 30px rgba(255, 68, 68, 0.2);
+}
+
+.btn-icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.btn-text {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Карточка с идеей */
+.idea-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #3BF83B;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 600px;
+    max-height: 70vh; /* Ограничиваем высоту 70% высоты экрана */
+    position: relative;
+    box-shadow: 
+        0 0 30px rgba(59, 248, 59, 0.3),
+        inset 0 0 30px rgba(59, 248, 59, 0.1);
+    animation: cardAppear 0.5s ease-out;
+    overflow-y: auto; /* Добавляем вертикальный скроллинг */
+    overflow-x: hidden; /* Скрываем горизонтальный скроллинг */
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.idea-content {
+    margin-bottom: 20px;
+}
+
+.idea-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 18px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+.idea-essence {
+    font-size: 20px;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.idea-context {
+    font-size: 18px;
+    color: var(--primary-color);
+    opacity: 0.8;
+    line-height: 1.4;
+}
+
+.idea-expanded {
+    font-size: 18px;
+    color: var(--secondary-color);
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--secondary-color);
+    line-height: 1.4;
+    animation: textReveal 1s ease-out;
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 200px;
+    }
+}
+
+/* Ретро-скроллбар для карточек */
+.idea-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.idea-card::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #3BF83B;
+    border-radius: 4px;
+}
+
+.idea-card::-webkit-scrollbar-thumb {
+    background: #3BF83B;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(59, 248, 59, 0.5);
+}
+
+.idea-card::-webkit-scrollbar-thumb:hover {
+    background: #FFB000;
+    box-shadow: 0 0 5px rgba(255, 176, 0, 0.5);
+}
+
+/* Для Firefox */
+.idea-card {
+    scrollbar-width: thin;
+    scrollbar-color: #3BF83B rgba(0, 0, 0, 0.3);
+}
+
+/* Скроллбар для основного терминала */
+.terminal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.terminal::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #3BF83B;
+    border-radius: 4px;
+}
+
+.terminal::-webkit-scrollbar-thumb {
+    background: #3BF83B;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(59, 248, 59, 0.5);
+}
+
+.terminal::-webkit-scrollbar-thumb:hover {
+    background: #FFB000;
+    box-shadow: 0 0 5px rgba(255, 176, 0, 0.5);
+}
+
+/* Для Firefox */
+.terminal {
+    scrollbar-width: thin;
+    scrollbar-color: #3BF83B rgba(0, 0, 0, 0.3);
+}
+
+/* Кнопка настроек */
+.settings-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid #3BF83B;
+    color: #3BF83B;
+    font-size: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    font-family: 'VT323', monospace;
+}
+
+.settings-btn:hover {
+    background: rgba(59, 248, 59, 0.1);
+    border-color: #FFB000;
+    color: #FFB000;
+    box-shadow: 0 0 20px rgba(255, 176, 0, 0.5);
+}
+
+/* Панель настроек */
+.settings-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.settings-content {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #3BF83B;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 
+        0 0 30px rgba(59, 248, 59, 0.3),
+        inset 0 0 30px rgba(59, 248, 59, 0.1);
+    animation: settingsAppear 0.3s ease-out;
+}
+
+@keyframes settingsAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.settings-header {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 18px;
+    color: #FFB000;
+    text-align: center;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px #FFB000;
+}
+
+.setting-group {
+    margin-bottom: 20px;
+}
+
+.setting-label {
+    display: block;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    color: #3BF83B;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px #3BF83B;
+}
+
+.setting-select {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #3BF83B;
+    color: #FFB000;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.setting-select option {
+    background: #000;
+    color: #FFB000;
+}
+
+.setting-slider {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #3BF83B;
+    border-radius: 4px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    margin: 10px 0;
+}
+
+.setting-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #FFB000;
+    border: 2px solid #3BF83B;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 176, 0, 0.5);
+}
+
+.setting-slider::-moz-range-thumb {
+    appearance: none;
+    -moz-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #FFB000;
+    border: 2px solid #3BF83B;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255, 176, 0, 0.5);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'VT323', monospace;
+    font-size: 14px;
+    color: #3BF83B;
+    opacity: 0.7;
+}
+
+.setting-textarea {
+    width: 100%;
+    min-height: 100px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #3BF83B;
+    color: #FFB000;
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 5px;
+    resize: vertical;
+}
+
+.setting-textarea::placeholder {
+    color: #3BF83B;
+    opacity: 0.5;
+}
+
+.settings-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.setting-btn {
+    background: transparent;
+    border: 1px solid #FFB000;
+    color: #FFB000;
+    padding: 10px 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.setting-btn:hover {
+    background: rgba(255, 176, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 176, 0, 0.5);
+}
+
+.setting-btn:first-child {
+    border-color: #3BF83B;
+    color: #3BF83B;
+}
+
+.setting-btn:first-child:hover {
+    background: rgba(59, 248, 59, 0.1);
+    box-shadow: 0 0 15px rgba(59, 248, 59, 0.5);
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid #FFB000;
+    color: #FFB000;
+    padding: 10px 20px;
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-shadow: 0 0 5px currentColor;
+}
+
+.action-btn:hover {
+    background: rgba(255, 176, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 176, 0, 0.5);
+    text-shadow: 0 0 10px currentColor;
+}
+
+/* Кнопка промта */
+.prompt-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: 1px solid #3BF83B;
+    color: #3BF83B;
+    padding: 8px 15px;
+    font-family: 'VT323', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.prompt-btn:hover {
+    background: rgba(59, 248, 59, 0.1);
+    box-shadow: 0 0 10px rgba(59, 248, 59, 0.5);
+}
+
+/* Счетчик операций */
+.counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    color: #3BF83B;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+/* Popup с промтом */
+.prompt-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.popup-content {
+    background: #000;
+    border: 2px solid #FFB000;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh; /* Ограничиваем высоту 80% экрана */
+    box-shadow: 
+        0 0 50px rgba(255, 176, 0, 0.5),
+        inset 0 0 30px rgba(255, 176, 0, 0.1);
+    animation: popupAppear 0.3s ease-out;
+    overflow-y: auto; /* Добавляем вертикальный скроллинг */
+    overflow-x: hidden; /* Скрываем горизонтальный скроллинг */
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.popup-header {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    color: #FFB000;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #FFB000;
+}
+
+.popup-text {
+    font-size: 18px;
+    color: #3BF83B;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+}
+
+/* Ретро-скроллбар для popup */
+.popup-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.popup-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #FFB000;
+    border-radius: 4px;
+}
+
+.popup-content::-webkit-scrollbar-thumb {
+    background: #FFB000;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(255, 176, 0, 0.5);
+}
+
+.popup-content::-webkit-scrollbar-thumb:hover {
+    background: #3BF83B;
+    box-shadow: 0 0 5px rgba(59, 248, 59, 0.5);
+}
+
+/* Для Firefox */
+.popup-content {
+    scrollbar-width: thin;
+    scrollbar-color: #FFB000 rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+    background: transparent;
+    border: 1px solid #FFB000;
+    color: #FFB000;
+    padding: 10px 20px;
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: block;
+    margin: 0 auto;
+}
+
+.close-btn:hover {
+    background: rgba(255, 176, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 176, 0, 0.5);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .button-container {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    .main-btn {
+        min-width: 250px;
+    }
+    
+    .title {
+        font-size: 28px;
+    }
+    
+    .idea-card {
+        margin: 20px;
+        padding: 20px;
+    }
+}

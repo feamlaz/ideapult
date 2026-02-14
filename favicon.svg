@@ -1,0 +1,36 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Фон - черный как у терминала -->
+  <rect width="32" height="32" fill="#000000"/>
+  
+  <!-- CRT эффект - зеленое свечение по краям -->
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#3BF83B" stroke-width="1" opacity="0.8"/>
+  
+  <!-- Основная буква I в стиле 80-х -->
+  <g transform="translate(8, 6)">
+    <!-- Вертикальная линия I с неоновым эффектом -->
+    <rect x="6" y="2" width="4" height="18" fill="#FFB000">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    
+    <!-- Верхняя перекладина -->
+    <rect x="2" y="2" width="12" height="3" fill="#FFB000">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    
+    <!-- Нижняя перекладина -->
+    <rect x="2" y="17" width="12" height="3" fill="#FFB000">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  
+  <!-- Пиксельные точки для ретро-эффекта -->
+  <rect x="3" y="3" width="1" height="1" fill="#3BF83B" opacity="0.6"/>
+  <rect x="28" y="3" width="1" height="1" fill="#3BF83B" opacity="0.6"/>
+  <rect x="3" y="28" width="1" height="1" fill="#3BF83B" opacity="0.6"/>
+  <rect x="28" y="28" width="1" height="1" fill="#3BF83B" opacity="0.6"/>
+  
+  <!-- Мерцающая точка как курсор -->
+  <circle cx="26" cy="26" r="1" fill="#3BF83B">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </circle>
+</svg>
